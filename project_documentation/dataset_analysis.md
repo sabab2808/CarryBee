@@ -1,13 +1,26 @@
 # Dataset Analysis
 
-- Orders: 700 rows, 14 columns; no exact duplicates or missing values.
-- Order logs: 4052 rows, 7 columns; no exact duplicates or missing values.
-- Delivery men: 48 rows, 4 columns; no exact duplicates or missing values.
-- Customers: 180 rows, 4 columns; no exact duplicates or missing values.
-- Order date range: 2026-03-01 09:20:46 to 2026-04-21 05:16:38.
-- Log date range: 2026-03-01 07:19:25 to 2026-04-21 05:21:38.
-- Final status: Delivery=473, Return=188, Lost=39.
-- Order IDs are unique; all customer, delivery-man, and log foreign keys resolve.
-- Twelve cities appear consistently across city fields.
-- Address city is parsed from the final comma-separated component.
-- City Change events are detected from the log description; duplicates are de-duplicated by earliest event per order.
+> **Profile summary**<br>
+> Four supplied datasets · 4,980 records · no missing cells or exact duplicate rows
+
+## Dataset profile
+
+| Dataset | Records | Columns | Duplicate rows | Missing cells |
+| --- | ---: | ---: | ---: | ---: |
+| Orders | 700 | 14 | 0 | 0 |
+| Order logs | 4,052 | 7 | 0 | 0 |
+| Delivery men | 48 | 4 | 0 | 0 |
+| Customers | 180 | 4 | 0 | 0 |
+
+## Key findings
+
+- Order dates span **1 March 2026, 09:20:46** to **21 April 2026, 05:16:38**.
+- Log dates span **1 March 2026, 07:19:25** to **21 April 2026, 05:21:38**.
+- Final outcomes: **473 delivered**, **188 returned**, and **39 lost**.
+- Order IDs are unique, and all customer, delivery-man, and log foreign keys resolve.
+- Twelve cities appear consistently across the city fields.
+
+## Parsing and event rules
+
+- Registered city is parsed from the final comma-separated address component.
+- City Change events are identified from the log description. Duplicate events are reduced to the earliest event for each order.

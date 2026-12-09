@@ -1,33 +1,35 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>CarryBee Operations Dashboard</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CarryBee | Operations Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-body{margin:0;background:#f4f7fb;font-family:Segoe UI,Arial;color:#18324a}
-.header{background:#123b5d;color:white;padding:18px 28px;display:flex;justify-content:space-between}
-.header h1{margin:0;font-size:24px}.header span{opacity:.8}
-.main{padding:20px 28px}.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.card{background:white;border-radius:10px;padding:16px;box-shadow:0 3px 12px #dbe4ec}
-.kpi .label{font-size:12px;text-transform:uppercase;color:#667788}.kpi .value{font-size:28px;font-weight:700;color:#123b5d}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.chart{background:white;border-radius:10px;padding:14px;box-shadow:0 3px 12px #dbe4ec;height:330px}
-.wide{grid-column:1/-1}
-canvas{max-height:270px}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#203247}
+.header{background:linear-gradient(115deg,#102f4b,#174d70);color:white;padding:22px clamp(20px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:4px solid #f2a93b}
+.brand{display:flex;align-items:center;gap:14px}.mark{width:42px;height:42px;border-radius:13px;background:#f2a93b;color:#102f4b;display:grid;place-items:center;font-size:23px;font-weight:800}.header h1{margin:0;font-size:clamp(19px,2.2vw,27px);letter-spacing:-.4px}.header p{margin:5px 0 0;color:#c5d4e0;font-size:13px}.period{text-align:right;color:#e2ebf2;font-size:13px;white-space:nowrap}.period strong{display:block;color:#fff;font-size:14px;margin-top:4px}
+.main{max-width:1440px;margin:auto;padding:28px clamp(16px,3vw,40px) 36px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:14px}.section-heading h2{margin:0;font-size:17px;color:#183b59}.section-heading span{font-size:12px;color:#748397}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid #e4eaf0;border-radius:12px;padding:18px;box-shadow:0 4px 14px rgba(28,54,78,.05)}
+.kpi{position:relative;overflow:hidden}.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#2d6cdf}.kpi:nth-child(2):before{background:#27a67a}.kpi:nth-child(3):before{background:#e89c24}.kpi:nth-child(4):before{background:#b84a5a}.kpi:nth-child(5):before{background:#6a63b5}.kpi .label{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#77869a}.kpi .value{font-size:30px;line-height:1.2;font-weight:750;color:#173d5b;margin-top:9px}.kpi .hint{font-size:12px;color:#8794a4;margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}.chart{background:white;border:1px solid #e4eaf0;border-radius:12px;padding:18px 20px 20px;box-shadow:0 4px 14px rgba(28,54,78,.05);height:350px}.chart h3{margin:0 0 15px;font-size:15px;color:#233e59}.chart canvas{max-height:275px}
+.footer{padding:16px 0 0;margin-top:18px;border-top:1px solid #dfe6ed;color:#7a8898;font-size:11px;display:flex;justify-content:space-between;gap:12px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+@media(max-width:560px){.header{align-items:flex-start;flex-direction:column}.period{text-align:left}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .value{font-size:25px}.chart{height:330px;padding:15px}.footer{flex-direction:column}}
 </style></head><body>
-<div class="header"><h1>CarryBee Express | Operations Control Center</h1><span>Data through 21 Apr 2026</span></div>
+<div class="header"><div class="brand"><div class="mark">C</div><div><h1>CarryBee Express</h1><p>Operations performance overview</p></div></div><div class="period">Reporting period<strong>02 Mar – 21 Apr 2026</strong></div></div>
 <div class="main">
+<div class="section-heading"><h2>Network snapshot</h2><span>Closed consignments · 700 records</span></div>
 <div class="kpis">
-<div class="card kpi"><div class="label">Total Orders</div><div class="value">700</div></div>
-<div class="card kpi"><div class="label">Delivery Success Rate</div><div class="value">67.6%</div></div>
-<div class="card kpi"><div class="label">Return Rate</div><div class="value">26.9%</div></div>
-<div class="card kpi"><div class="label">SLA Breaches</div><div class="value">282</div></div>
-<div class="card kpi"><div class="label">Delivery Personnel</div><div class="value">48</div></div>
+<div class="card kpi"><div class="label">Total orders</div><div class="value">700</div><div class="hint">All recorded consignments</div></div>
+<div class="card kpi"><div class="label">Delivery success</div><div class="value">67.6%</div><div class="hint">473 delivered orders</div></div>
+<div class="card kpi"><div class="label">Return rate</div><div class="value">26.9%</div><div class="hint">188 returned orders</div></div>
+<div class="card kpi"><div class="label">SLA breaches</div><div class="value">282</div><div class="hint">24h same city · 48h cross city</div></div>
+<div class="card kpi"><div class="label">Delivery personnel</div><div class="value">48</div><div class="hint">Unique delivery men</div></div>
 </div>
+<div class="section-heading" style="margin-top:30px"><h2>Performance detail</h2><span>Order outcomes, city service and team results</span></div>
 <div class="grid">
 <div class="chart"><h3>Order Status Distribution</h3><canvas id="status"></canvas></div>
 <div class="chart"><h3>Orders and Delivery Success by City</h3><canvas id="city"></canvas></div>
 <div class="chart"><h3>Daily Return Ratio</h3><canvas id="daily"></canvas></div>
 <div class="chart"><h3>Top Delivery Men by Delivered Orders</h3><canvas id="men"></canvas></div>
-</div></div>
+</div><div class="footer"><span>CarryBee Express · Data analyst assessment</span><span>Source: supplied order, customer, delivery and log datasets</span></div></div>
 <script>
 const statusLabels=["Delivery", "Return", "Lost"]; const statusValues=[473, 188, 39];
 new Chart(document.getElementById('status'),{type:'doughnut',data:{labels:statusLabels,datasets:[{data:statusValues,backgroundColor:['#27A67A','#E89C24','#B84A5A']}]},options:{maintainAspectRatio:false}});
