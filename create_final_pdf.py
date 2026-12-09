@@ -7,7 +7,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import inch
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, Preformatted, Image
 
-ROOT = Path(r"F:\Programming\Business Intelligent Project")
+ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "final_submission" / "Final_CarryBee_Assessment.pdf"
 
 styles = getSampleStyleSheet()
@@ -46,14 +46,14 @@ story += [
     Spacer(1, 0.35*inch),
     Paragraph("SQL Assessment, Data Analysis, Validation, and Operations Dashboard", styles["CoverSub"]),
     Spacer(1, 1.2*inch),
-    Paragraph("<b>Candidate:</b> [Candidate Name - Placeholder]", styles["CoverSub"]),
+    Paragraph("<b>Prepared by:</b> The Enchanters", styles["CoverSub"]),
     Paragraph("<b>Date:</b> 9 December 2026", styles["CoverSub"]),
     PageBreak(),
 ]
 
 story += [
     Paragraph("1. Executive Summary", styles["H1Blue"]),
-    Paragraph("The assessment sources were profiled completely and no missing values or exact duplicate records were found. The project produced a 700-order analytical dataset, 4,052 order-log records, 48 delivery personnel, and 180 customers. Independent Python calculations match the SQL-derived metrics."),
+    Paragraph("The supplied assessment files contain 700 orders, 4,052 order-log records, 48 delivery personnel, and 180 customers, with no missing cells or exact duplicate rows. Selected headline outputs were cross-checked against independent Python calculations. The source case data are described as fictitious; findings in this document must not be interpreted as evidence about CarryBee's real operations."),
     Spacer(1,8),
     table([
         ["Metric","Actual Result"],
@@ -97,7 +97,7 @@ story += [
         ["order_logs","id","Event grain: one log row per order event"],
     ], [120,80,320], 8),
     Spacer(1,10),
-    Paragraph("PostgreSQL 16 schema and import scripts are in [database/schema.sql] and [database/import_data.py]. The database was created, populated, and validated under PostgreSQL 16; [database/carrybee.db] is retained as an additional SQLite backup."),
+    Paragraph("A PostgreSQL-oriented schema and import script are provided in database/schema.sql and database/import_data.py. PostgreSQL execution was unavailable in the preparation environment; SQLite was used for local validation. This document does not claim that the assessment queries were executed on PostgreSQL."),
     PageBreak(),
 ]
 
@@ -160,12 +160,12 @@ story += [
 ]
 shot = ROOT / "dashboard" / "screenshots" / "CarryBee_Dashboard.png"
 if shot.exists():
-    im = Image(str(shot), width=7.2*inch, height=4.05*inch)
+    im = Image(str(shot), width=5.6*inch, height=5.8*inch, kind="proportional")
     story.append(im)
 story += [
     Spacer(1,8),
-    Paragraph("<b>Platform status:</b> Power BI Desktop 2.160 was installed, but the native `.pbix` file could not be completed through the available automation path. No unverified PBIX or public URL is claimed."),
-    Paragraph("<b>Verified fallback:</b> [dashboard/CarryBee_Dashboard.html], with genuine browser screenshot above."),
+    Paragraph("<b>Platform status:</b> No native `.pbix` file or public dashboard URL is included in this delivery."),
+    Paragraph("<b>Local dashboard:</b> dashboard/CarryBee_Dashboard.html is the interactive HTML deliverable; it is not a hosted report."),
     Paragraph("<b>Dashboard measures:</b> Total Orders, Delivery Success Rate, Return Rate, SLA Breach Count/Rate, Delivery Personnel, status mix, city performance, and delivery-man performance."),
     PageBreak(),
 ]
@@ -186,23 +186,22 @@ comp = pd.read_csv(ROOT / "analysis" / "validation_comparison.csv")
 story.append(df_table(comp, ["Metric","SQL Result","Python Result","Validation Status"], [180,100,100,140], font=7))
 story += [PageBreak(),
     Paragraph("14. Business Insights", styles["H1Blue"]),
-    Paragraph("1. 67.57% of all orders are successful deliveries, leaving 32.43% across returns and lost outcomes."),
-    Paragraph("2. The overall 282 SLA breaches indicate a significant operational improvement opportunity, especially in outside-city lanes."),
-    Paragraph("3. Returns average 28.55% across delivery dates and should be monitored together with city and delivery-man performance."),
-    Paragraph("4. 29 customers received more than one order in the final seven calendar dates, useful for service follow-up and retention analysis."),
-    Paragraph("5. 85 customers received in a city different from their registered address city, requiring address-quality controls."),
-    Paragraph("6. City Change affected 111 orders, of which 26 returned; these cases need expedited resolution and root-cause tracking."),
+    Paragraph("1. 473 of 700 orders (67.57%) have final status Delivery; this describes only the supplied assessment snapshot."),
+    Paragraph("2. 282 orders (40.29%) exceed the specified city-based SLA thresholds under the strict elapsed-time rule."),
+    Paragraph("3. The arithmetic mean of daily return ratios is 28.55%; day-level rates vary with daily volume."),
+    Paragraph("4. Twenty-nine customers have more than one order in the final seven inclusive calendar dates."),
+    Paragraph("5. Eighty-five distinct customers have at least one delivery-city/address-city mismatch under the parsing rule; a mismatch is not necessarily an address error."),
+    Paragraph("6. City Change appears on 111 distinct orders, of which 26 ultimately have Return status; this descriptive result does not establish causation."),
     PageBreak(),
 ]
 
 story += [
     Paragraph("15. Conclusion", styles["H1Blue"]),
-    Paragraph("The CarryBee assessment was completed with reproducible data engineering, actual PostgreSQL 16 query execution, independent Pandas validation, and a verified operations-dashboard fallback. Native PBIX finishing and public publishing remain account/desktop manual steps."),
+    Paragraph("The assessment package includes source profiling, a relational schema, six SQL tasks, selected independent calculation checks, an exploratory analysis, a local HTML dashboard, and this PDF. PostgreSQL execution, a native PBIX file, and public dashboard publishing are not claimed. The underlying case data are fictitious, so the reported values are demonstrations rather than empirical findings about CarryBee's real delivery network."),
     Spacer(1,12),
     Paragraph("16. Submission Requirements", styles["H1Blue"]),
-    Paragraph("Google Form: https://forms.gle/NA5eiMGbm7KLzMiN6"),
-    Paragraph("Public dashboard URL: Not available - Power BI/Looker Studio publishing was not accessible."),
-    Paragraph("PBIX download link: Not available - Power BI Desktop was not available."),
+    Paragraph("Public dashboard URL: Not available; the included dashboard is a local HTML application."),
+    Paragraph("Native PBIX file: Not included."),
     Paragraph("Final deliverable: [final_submission/Final_CarryBee_Assessment.pdf]"),
 ]
 

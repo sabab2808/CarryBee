@@ -1,20 +1,25 @@
-# CarryBee Acceptance Checklist
+# Delivery Acceptance Checklist
 
-## Analysis and deliverables
+This checklist reflects artifacts present in the repository. A checked item means the corresponding local deliverable is prepared; it does not imply external publication.
 
-- [x] Original assessment PDF reviewed.
-- [x] All four source datasets inspected.
-- [x] Data-quality analysis and validation completed.
-- [x] Database schema and import scripts prepared.
+## Analysis and assessment package
+
+- [x] Supplied assessment reviewed and requirements documented.
+- [x] Four source datasets profiled for completeness, duplicates, keys, and date ranges.
+- [x] Data-quality and validation outputs prepared.
+- [x] Database schema, import script, and validation SQL prepared.
 - [x] Six assessment queries and result exports prepared.
-- [x] Assumptions documented.
-- [x] Dashboard fallback and screenshot prepared.
-- [x] Dashboard metrics reconciled to source data.
-- [x] Final PDF generated with editable SQL text and dashboard screenshot.
+- [x] Assumptions and metric definitions documented.
+- [x] Independent calculations compared with assessment results.
+- [x] Research-style notebook executed with figures and result tables exported.
+- [x] Local interactive dashboard prepared with responsive layout, filters, and chart drill-down.
+- [x] Assessment PDF generated with editable SQL content and the available dashboard screenshot.
 
-## Publishing follow-up
+## External and environment-dependent follow-up
 
-- [ ] Create and test a native PBIX report.
+- [ ] Execute the PostgreSQL scripts against a configured PostgreSQL instance and retain execution evidence.
+- [ ] Create and validate a native Power BI `.pbix` report.
 - [ ] Publish the dashboard and obtain a public URL.
+- [ ] Add the public dashboard URL to the PDF and any required submission form.
 
-> **Status note:** PostgreSQL execution and hosted dashboard publishing are not represented as completed. The local database validation used SQLite; the HTML dashboard is the available fallback.
+> The local dashboard is an HTML fallback, not a published report. PostgreSQL execution was unavailable in the preparation environment; SQLite was used for local validation. See the [project roadmap](project_roadmap.md) and [assessment requirements](assessment_requirements.md) for details.
