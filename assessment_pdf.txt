@@ -1,0 +1,96 @@
+--- PAGE 1 ---
+CarryBee Express Ltd.  |  Data Analyst Technical Assessment  |  Page 1 
+ 
+CARRYBEE EXPRESS LTD. 
+Data Analyst Technical Assessment 
+Candidate Instructions 
+Overview. Please complete the following technical assessment to the best of your ability. Add comments 
+wherever you make assumptions or need to explain your reasoning. All case studies are fictitious and are used 
+solely for assessment purposes. 
+ 
+Role Data Analyst 
+Assessment Components Task 1 — SQL Assessment     |     Task 2 — Dashboard / Visualization 
+Required Deliverables One final PDF containing SQL queries as editable text, assumptions/comments, and dashboard screenshots. If applicable, include a PBIX download link inside the PDF. 
+Suggested Tools PostgreSQL, BigQuery Sandbox, SQLite, or any equivalent SQL environment; Power BI or Looker Studio for the dashboard. 
+Submission Link https://forms.gle/NA5eiMGbm7KLzMiN6 
+ 
+1. Datasets 
+ 
+Four Excel files that have been shared with you by email and via view-only Google Sheets. Please review all 
+datasets carefully before starting the exercise. You may import them into PostgreSQL, BigQuery Sandbox, SQLite, or 
+any other environment you are comfortable using. 
+Dataset File Google Sheets Reference 
+orders.xlsx orders 
+order_logs.xlsx order_logs 
+delivery_men.xlsx delivery_men 
+customers.xlsx customers 
+ 
+2. Important Case Notes 
+ 
+- All rows in the orders dataset represent closed historical consignments. The order_status column stores the final 
+order outcome. 
+- For this assessment, treat pickup_city and delivery_city as the city-level analysis dimensions. 
+ 
+
+--- PAGE 2 ---
+CarryBee Express Ltd.  |  Data Analyst Technical Assessment  |  Page 2 
+3. Task 1 - SQL Assessment 
+ 
+Submission rule. Place all SQL queries in the final PDF as editable text, not screenshots. Add comments 
+wherever you make assumptions or want to explain your reasoning. 
+ 
+Q1. Delivery Success Rate and SLA Breach 
+- Find the overall delivery success rate. 
+- Find the daily average return ratio. 
+- Calculate how many orders breached SLA using the following rules: 
+- Same-city delivery SLA = 24 hours 
+- Outside-city delivery SLA = 48 hours 
+Return the final answers clearly in your result set or as a short note below the query. 
+Q2. Multiple Deliveries to the Same Customer 
+Find the number of customers who received more than one order in the last 7 days. 
+Return the customer count. You may also include the customer list as a supporting table if you wish. 
+Q3. Registered City vs. Delivery City Mismatch 
+How many distinct customers have received at least one order in a delivery city that differs from the city in their 
+registered address? The customer address format is: area, zone, city. 
+Q4. Top 3 Delivery Man per Delivery City 
+Find the top 3 performing delivery man in each delivery_city, along with their total delivered order count. 
+Q5. Delivery Man with Tenure > 30 Days and Return Ratio > 20% 
+Find the delivery men whose joining tenure is more than 30 days and whose return ratio is above 20%. 
+- Tenure should be calculated relative to the maximum order_delivery_date in the dataset. 
+- Your output should include: delivery_man_id, delivery_man_name, working_area, tenure_days, total_orders, 
+returned_orders, and return_ratio. 
+Q6. City Change Cases from Order Logs 
+Identify all order IDs where City Change occurred in the order_logs table and return the following columns: 
+- order_id 
+- city_change_reason 
+- final_status 
+- aging_hours 
+- sla_breached 
+Also report how many of these City Change orders were ultimately returned. 
+4. Task 2 - Dashboard / Visualization 
+ 
+Create an operations dashboard that helps the CarryBee operations team monitor city-level performance and 
+operational excellence. 
+
+--- PAGE 3 ---
+CarryBee Express Ltd.  |  Data Analyst Technical Assessment  |  Page 3 
+- Use Power BI or Looker Studio. If you use Looker Studio, make the report publicly viewable and include the 
+public link in your PDF. If you use Power BI, use the "Publish to web (public)" feature and include the public 
+link in your PDF. 
+- Build the dashboard using only the provided datasets. 
+- You may create one strong page or multiple pages, but the final design should feel like an operational 
+monitoring dashboard rather than a generic report. 
+- Treat pickup_city and delivery_city as the city-level analysis dimensions for this assessment. 
+- At a minimum, the dashboard should cover: total orders, delivery success rate, SLA breach count or rate, status 
+mix, performance by delivery_city, and delivery man performance. 
+5. Submission Format 
+ 
+- Candidates will submit through the Google Form provided by the company. Link: Assessment Solution 
+Submission Form 
+- The form will collect: name, email address (must match the application email), mobile number, updated CV, and 
+submission files. 
+- The final PDF must include: all SQL queries in editable text, any assumptions/comments, and screenshots of 
+every dashboard page along with the public link. 
+- If you are submitting a PBIX file, upload it to Google Drive, enable download access, and include the download 
+link in the PDF. 
+- Keep the final PDF clean and professional and label each task clearly. 

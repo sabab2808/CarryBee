@@ -1,0 +1,12 @@
+Metric,SQL Result,Python Result,Validation Status
+Imported order count,700.0,700.0,MATCH
+Successful deliveries,473.0,473.0,MATCH
+Returns,188.0,188.0,MATCH
+Lost orders,39.0,39.0,MATCH
+Delivery success rate,67.57,67.57,MATCH
+Daily average return ratio,28.55,28.55,MATCH
+SLA breaches,282.0,282.0,MATCH
+Repeat customers,29.0,29.0,MATCH
+City mismatch customers,85.0,85.0,MATCH
+City Change orders,111.0,111.0,MATCH
+City Change returned orders,26.0,26.0,MATCH

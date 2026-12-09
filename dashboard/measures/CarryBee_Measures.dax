@@ -1,0 +1,9 @@
+// CarryBee KPI measures
+[Total Orders] = COUNTROWS('Orders')
+[Delivered Orders] = CALCULATE([Total Orders], 'Orders'[order_status] = "Delivery")
+[Delivery Success Rate] = DIVIDE([Delivered Orders], [Total Orders])
+[Returned Orders] = CALCULATE([Total Orders], 'Orders'[order_status] = "Return")
+[Return Rate] = DIVIDE([Returned Orders], [Total Orders])
+[SLA Breach Count] = CALCULATE([Total Orders], 'Orders'[sla_breached] = TRUE())
+[SLA Breach Rate] = DIVIDE([SLA Breach Count], [Total Orders])
+[Delivery Personnel] = DISTINCTCOUNT('Orders'[delivery_man_id])

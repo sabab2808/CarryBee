@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>CarryBee Operations Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{margin:0;background:#f4f7fb;font-family:Segoe UI,Arial;color:#18324a}
+.header{background:#123b5d;color:white;padding:18px 28px;display:flex;justify-content:space-between}
+.header h1{margin:0;font-size:24px}.header span{opacity:.8}
+.main{padding:20px 28px}.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.card{background:white;border-radius:10px;padding:16px;box-shadow:0 3px 12px #dbe4ec}
+.kpi .label{font-size:12px;text-transform:uppercase;color:#667788}.kpi .value{font-size:28px;font-weight:700;color:#123b5d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.chart{background:white;border-radius:10px;padding:14px;box-shadow:0 3px 12px #dbe4ec;height:330px}
+.wide{grid-column:1/-1}
+canvas{max-height:270px}
+</style></head><body>
+<div class="header"><h1>CarryBee Express | Operations Control Center</h1><span>Data through 21 Apr 2026</span></div>
+<div class="main">
+<div class="kpis">
+<div class="card kpi"><div class="label">Total Orders</div><div class="value">700</div></div>
+<div class="card kpi"><div class="label">Delivery Success Rate</div><div class="value">67.6%</div></div>
+<div class="card kpi"><div class="label">Return Rate</div><div class="value">26.9%</div></div>
+<div class="card kpi"><div class="label">SLA Breaches</div><div class="value">282</div></div>
+<div class="card kpi"><div class="label">Delivery Personnel</div><div class="value">48</div></div>
+</div>
+<div class="grid">
+<div class="chart"><h3>Order Status Distribution</h3><canvas id="status"></canvas></div>
+<div class="chart"><h3>Orders and Delivery Success by City</h3><canvas id="city"></canvas></div>
+<div class="chart"><h3>Daily Return Ratio</h3><canvas id="daily"></canvas></div>
+<div class="chart"><h3>Top Delivery Men by Delivered Orders</h3><canvas id="men"></canvas></div>
+</div></div>
+<script>
+const statusLabels=["Delivery", "Return", "Lost"]; const statusValues=[473, 188, 39];
+new Chart(document.getElementById('status'),{type:'doughnut',data:{labels:statusLabels,datasets:[{data:statusValues,backgroundColor:['#27A67A','#E89C24','#B84A5A']}]},options:{maintainAspectRatio:false}});
+const cityLabels=["Barishal", "Bogura", "Chattogram", "Cumilla", "Dhaka", "Feni", "Gazipur", "Khulna", "Mymensingh", "Narayanganj", "Rajshahi", "Sylhet"]; const cityOrders=[33, 36, 60, 51, 114, 23, 44, 50, 60, 38, 57, 134]; const citySuccess=[66.7, 69.4, 56.7, 76.5, 71.1, 69.6, 61.4, 66.0, 66.7, 63.2, 70.2, 68.7];
+new Chart(document.getElementById('city'),{type:'bar',data:{labels:cityLabels,datasets:[{label:'Total Orders',data:cityOrders,backgroundColor:'#2D6CDF'},{label:'Success %',data:citySuccess,type:'line',borderColor:'#27A67A',yAxisID:'y1'}]},options:{maintainAspectRatio:false,scales:{y1:{position:'right',beginAtZero:true,max:100}}}});
+const dailyLabels=["02 Mar", "03 Mar", "04 Mar", "05 Mar", "06 Mar", "07 Mar", "08 Mar", "09 Mar", "10 Mar", "11 Mar", "12 Mar", "13 Mar", "14 Mar", "15 Mar", "16 Mar", "17 Mar", "18 Mar", "19 Mar", "20 Mar", "21 Mar", "22 Mar", "23 Mar", "24 Mar", "25 Mar", "26 Mar", "27 Mar", "28 Mar", "29 Mar", "30 Mar", "31 Mar", "01 Apr", "02 Apr", "03 Apr", "04 Apr", "05 Apr", "06 Apr", "07 Apr", "08 Apr", "09 Apr", "10 Apr", "11 Apr", "12 Apr", "13 Apr", "14 Apr", "15 Apr", "16 Apr", "17 Apr", "18 Apr", "19 Apr", "20 Apr", "21 Apr"]; const dailyValues=[0.0, 22.2, 43.8, 33.3, 44.4, 18.2, 30.8, 33.3, 37.5, 25.0, 33.3, 11.1, 54.5, 26.7, 31.2, 23.1, 25.0, 55.6, 28.6, 33.3, 33.3, 17.6, 28.6, 30.8, 53.8, 8.3, 20.0, 36.8, 23.1, 20.0, 0.0, 12.5, 55.6, 9.1, 40.0, 33.3, 30.0, 16.7, 14.3, 27.3, 23.1, 16.7, 35.3, 28.2, 21.4, 20.6, 31.4, 17.2, 0.0, 40.0, 100.0];
+new Chart(document.getElementById('daily'),{type:'line',data:{labels:dailyLabels,datasets:[{label:'Return %',data:dailyValues,borderColor:'#E89C24',backgroundColor:'#F6E6C6',fill:true,tension:.25}]},options:{maintainAspectRatio:false,scales:{y:{beginAtZero:true}}}});
+const topMenLabels=["lybd", "lyac", "lybe", "lyab", "lyaz", "lyae", "lyao", "lyaf", "lybg", "lybh"]; const topMenValues=[41, 27, 24, 22, 18, 17, 16, 16, 16, 16];
+new Chart(document.getElementById('men'),{type:'bar',data:{labels:topMenLabels,datasets:[{label:'Delivered Orders',data:topMenValues,backgroundColor:'#123B5D'}]},options:{indexAxis:'y',maintainAspectRatio:false}});
+</script></body></html>

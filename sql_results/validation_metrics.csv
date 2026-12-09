@@ -1,0 +1,12 @@
+metric,python_result
+Imported order count,700.0
+Delivery status count,473.0
+Return status count,188.0
+Lost status count,39.0
+Delivery success rate,0.675714
+Daily average return ratio,0.285497
+SLA breach count,282.0
+Repeat customer count,29.0
+City mismatch customer count,85.0
+City Change order count,111.0
+City Change returned count,26.0

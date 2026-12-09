@@ -1,0 +1,223 @@
+order_id,city_change_reason,final_status,aging_hours,sla_breached,source,Result
+4000004,Customer Requested Address Change,Return,46.21,True,PostgreSQL,SQL
+4000009,Customer Provided wrong address,Delivery,17.12,False,PostgreSQL,SQL
+4000017,Customer Provided wrong address,Delivery,42.52,True,PostgreSQL,SQL
+4000021,Customer Requested Address Change,Delivery,36.07,True,PostgreSQL,SQL
+4000023,Customer Provided wrong address,Delivery,21.72,True,PostgreSQL,SQL
+4000034,border area,Delivery,16.92,False,PostgreSQL,SQL
+4000039,Customer Provided wrong address,Lost,35.27,True,PostgreSQL,SQL
+4000045,Customer Provided wrong address,Delivery,20.83,False,PostgreSQL,SQL
+4000050,Customer Provided wrong address,Delivery,21.62,False,PostgreSQL,SQL
+4000057,unknown,Delivery,26.98,True,PostgreSQL,SQL
+4000059,Customer Requested Address Change,Delivery,38.48,True,PostgreSQL,SQL
+4000071,Customer Requested Address Change,Return,47.23,True,PostgreSQL,SQL
+4000083,Customer Requested Address Change,Delivery,26.42,False,PostgreSQL,SQL
+4000086,Customer Provided wrong address,Delivery,40.59,True,PostgreSQL,SQL
+4000092,Customer Requested Address Change,Delivery,18.56,True,PostgreSQL,SQL
+4000107,Customer Provided wrong address,Delivery,13.16,False,PostgreSQL,SQL
+4000111,border area,Delivery,37.58,True,PostgreSQL,SQL
+4000112,Customer Requested Address Change,Lost,24.32,False,PostgreSQL,SQL
+4000113,Customer Provided wrong address,Lost,44.87,True,PostgreSQL,SQL
+4000115,Customer Provided wrong address,Delivery,16.16,True,PostgreSQL,SQL
+4000116,Customer Requested Address Change,Lost,26.12,False,PostgreSQL,SQL
+4000128,Customer Requested Address Change,Return,18.58,True,PostgreSQL,SQL
+4000129,border area,Delivery,27.18,True,PostgreSQL,SQL
+4000134,Customer Provided wrong address,Delivery,35.44,True,PostgreSQL,SQL
+4000139,Customer Provided wrong address,Delivery,23.18,False,PostgreSQL,SQL
+4000140,Customer Provided wrong address,Return,11.61,False,PostgreSQL,SQL
+4000149,Customer Requested Address Change,Return,17.3,True,PostgreSQL,SQL
+4000161,Customer Provided wrong address,Delivery,26.57,False,PostgreSQL,SQL
+4000162,border area,Delivery,24.58,False,PostgreSQL,SQL
+4000185,Customer Provided wrong address,Delivery,23.54,False,PostgreSQL,SQL
+4000187,unknown,Delivery,25.47,False,PostgreSQL,SQL
+4000204,border area,Return,33.3,True,PostgreSQL,SQL
+4000207,Customer Provided wrong address,Delivery,41.83,True,PostgreSQL,SQL
+4000217,Customer Provided wrong address,Delivery,19.39,True,PostgreSQL,SQL
+4000223,Customer Requested Address Change,Return,22.59,True,PostgreSQL,SQL
+4000227,Customer Requested Address Change,Delivery,20.52,True,PostgreSQL,SQL
+4000236,unknown,Delivery,54.26,True,PostgreSQL,SQL
+4000241,Customer Provided wrong address,Return,11.21,False,PostgreSQL,SQL
+4000246,border area,Return,20.59,True,PostgreSQL,SQL
+4000249,Customer Provided wrong address,Delivery,50.46,True,PostgreSQL,SQL
+4000261,Customer Provided wrong address,Delivery,32.65,True,PostgreSQL,SQL
+4000279,Customer Provided wrong address,Delivery,33.18,True,PostgreSQL,SQL
+4000283,border area,Delivery,26.33,False,PostgreSQL,SQL
+4000289,Customer Requested Address Change,Delivery,19.81,True,PostgreSQL,SQL
+4000290,Customer Provided wrong address,Return,54.7,True,PostgreSQL,SQL
+4000300,Customer Requested Address Change,Delivery,11.12,False,PostgreSQL,SQL
+4000305,Customer Provided wrong address,Return,20.73,False,PostgreSQL,SQL
+4000315,Customer Requested Address Change,Return,18.35,True,PostgreSQL,SQL
+4000326,border area,Return,28.43,True,PostgreSQL,SQL
+4000333,Customer Requested Address Change,Return,34.48,True,PostgreSQL,SQL
+4000342,border area,Delivery,18.26,False,PostgreSQL,SQL
+4000343,Customer Provided wrong address,Delivery,13.5,False,PostgreSQL,SQL
+4000344,border area,Delivery,20.4,True,PostgreSQL,SQL
+4000350,Customer Provided wrong address,Delivery,18.04,False,PostgreSQL,SQL
+4000356,Customer Provided wrong address,Delivery,42.49,True,PostgreSQL,SQL
+4000382,Customer Provided wrong address,Delivery,22.07,False,PostgreSQL,SQL
+4000383,Customer Requested Address Change,Delivery,15.99,True,PostgreSQL,SQL
+4000384,border area,Delivery,52.07,True,PostgreSQL,SQL
+4000393,unknown,Delivery,16.0,False,PostgreSQL,SQL
+4000395,Customer Requested Address Change,Delivery,28.4,True,PostgreSQL,SQL
+4000396,Customer Requested Address Change,Return,13.32,False,PostgreSQL,SQL
+4000409,Customer Requested Address Change,Delivery,15.36,True,PostgreSQL,SQL
+4000411,Customer Provided wrong address,Lost,27.9,True,PostgreSQL,SQL
+4000415,Customer Requested Address Change,Delivery,12.24,False,PostgreSQL,SQL
+4000423,Customer Requested Address Change,Delivery,22.35,False,PostgreSQL,SQL
+4000436,unknown,Return,21.09,True,PostgreSQL,SQL
+4000437,Customer Provided wrong address,Delivery,20.32,False,PostgreSQL,SQL
+4000442,Customer Requested Address Change,Delivery,19.69,True,PostgreSQL,SQL
+4000447,Customer Requested Address Change,Delivery,21.21,False,PostgreSQL,SQL
+4000459,Customer Requested Address Change,Delivery,26.2,False,PostgreSQL,SQL
+4000471,border area,Delivery,13.9,False,PostgreSQL,SQL
+4000472,unknown,Delivery,13.5,False,PostgreSQL,SQL
+4000476,Customer Provided wrong address,Delivery,35.05,True,PostgreSQL,SQL
+4000480,border area,Delivery,31.99,True,PostgreSQL,SQL
+4000487,Customer Requested Address Change,Lost,15.59,True,PostgreSQL,SQL
+4000500,Customer Requested Address Change,Return,24.53,False,PostgreSQL,SQL
+4000501,Customer Provided wrong address,Delivery,48.24,True,PostgreSQL,SQL
+4000503,Customer Provided wrong address,Return,35.62,True,PostgreSQL,SQL
+4000511,border area,Delivery,16.24,True,PostgreSQL,SQL
+4000512,Customer Provided wrong address,Delivery,22.6,True,PostgreSQL,SQL
+4000517,Customer Provided wrong address,Delivery,52.3,True,PostgreSQL,SQL
+4000526,unknown,Return,15.4,False,PostgreSQL,SQL
+4000527,Customer Requested Address Change,Delivery,18.04,True,PostgreSQL,SQL
+4000539,Customer Provided wrong address,Lost,42.88,True,PostgreSQL,SQL
+4000550,Customer Provided wrong address,Delivery,20.22,False,PostgreSQL,SQL
+4000557,border area,Delivery,23.66,True,PostgreSQL,SQL
+4000561,Customer Provided wrong address,Delivery,26.97,True,PostgreSQL,SQL
+4000575,border area,Delivery,41.61,True,PostgreSQL,SQL
+4000577,border area,Delivery,16.0,False,PostgreSQL,SQL
+4000586,Customer Provided wrong address,Return,9.1,False,PostgreSQL,SQL
+4000589,Customer Requested Address Change,Return,27.4,False,PostgreSQL,SQL
+4000601,Customer Requested Address Change,Delivery,18.6,True,PostgreSQL,SQL
+4000602,Customer Provided wrong address,Lost,11.67,False,PostgreSQL,SQL
+4000611,Customer Requested Address Change,Delivery,21.6,True,PostgreSQL,SQL
+4000613,Customer Provided wrong address,Return,14.78,False,PostgreSQL,SQL
+4000615,Customer Requested Address Change,Return,52.43,True,PostgreSQL,SQL
+4000617,unknown,Return,25.54,True,PostgreSQL,SQL
+4000622,unknown,Delivery,20.46,False,PostgreSQL,SQL
+4000627,Customer Provided wrong address,Delivery,17.7,True,PostgreSQL,SQL
+4000650,Customer Provided wrong address,Delivery,41.62,True,PostgreSQL,SQL
+4000652,Customer Requested Address Change,Return,28.39,True,PostgreSQL,SQL
+4000656,Customer Provided wrong address,Delivery,40.77,True,PostgreSQL,SQL
+4000659,Customer Provided wrong address,Delivery,27.65,True,PostgreSQL,SQL
+4000667,Customer Provided wrong address,Delivery,10.32,False,PostgreSQL,SQL
+4000672,Customer Requested Address Change,Return,27.63,True,PostgreSQL,SQL
+4000674,Customer Requested Address Change,Delivery,11.55,False,PostgreSQL,SQL
+4000676,unknown,Delivery,15.59,True,PostgreSQL,SQL
+4000678,Customer Requested Address Change,Delivery,17.51,False,PostgreSQL,SQL
+4000681,Customer Provided wrong address,Delivery,20.0,True,PostgreSQL,SQL
+4000682,Customer Provided wrong address,Lost,41.12,True,PostgreSQL,SQL
+4000700,Customer Provided wrong address,Delivery,24.74,False,PostgreSQL,SQL
+4000004,Customer Requested Address Change,Return,46.21,True,Python,Python
+4000009,Customer Provided wrong address,Delivery,17.12,False,Python,Python
+4000017,Customer Provided wrong address,Delivery,42.52,True,Python,Python
+4000021,Customer Requested Address Change,Delivery,36.07,True,Python,Python
+4000023,Customer Provided wrong address,Delivery,21.72,True,Python,Python
+4000034,border area,Delivery,16.92,False,Python,Python
+4000039,Customer Provided wrong address,Lost,35.27,True,Python,Python
+4000045,Customer Provided wrong address,Delivery,20.83,False,Python,Python
+4000050,Customer Provided wrong address,Delivery,21.62,False,Python,Python
+4000057,unknown,Delivery,26.98,True,Python,Python
+4000059,Customer Requested Address Change,Delivery,38.48,True,Python,Python
+4000071,Customer Requested Address Change,Return,47.23,True,Python,Python
+4000083,Customer Requested Address Change,Delivery,26.42,False,Python,Python
+4000086,Customer Provided wrong address,Delivery,40.59,True,Python,Python
+4000092,Customer Requested Address Change,Delivery,18.56,True,Python,Python
+4000107,Customer Provided wrong address,Delivery,13.16,False,Python,Python
+4000111,border area,Delivery,37.58,True,Python,Python
+4000112,Customer Requested Address Change,Lost,24.32,False,Python,Python
+4000113,Customer Provided wrong address,Lost,44.87,True,Python,Python
+4000115,Customer Provided wrong address,Delivery,16.16,True,Python,Python
+4000116,Customer Requested Address Change,Lost,26.12,False,Python,Python
+4000128,Customer Requested Address Change,Return,18.58,True,Python,Python
+4000129,border area,Delivery,27.18,True,Python,Python
+4000134,Customer Provided wrong address,Delivery,35.44,True,Python,Python
+4000139,Customer Provided wrong address,Delivery,23.18,False,Python,Python
+4000140,Customer Provided wrong address,Return,11.61,False,Python,Python
+4000149,Customer Requested Address Change,Return,17.3,True,Python,Python
+4000161,Customer Provided wrong address,Delivery,26.57,False,Python,Python
+4000162,border area,Delivery,24.58,False,Python,Python
+4000185,Customer Provided wrong address,Delivery,23.54,False,Python,Python
+4000187,unknown,Delivery,25.47,False,Python,Python
+4000204,border area,Return,33.3,True,Python,Python
+4000207,Customer Provided wrong address,Delivery,41.83,True,Python,Python
+4000217,Customer Provided wrong address,Delivery,19.39,True,Python,Python
+4000223,Customer Requested Address Change,Return,22.59,True,Python,Python
+4000227,Customer Requested Address Change,Delivery,20.52,True,Python,Python
+4000236,unknown,Delivery,54.26,True,Python,Python
+4000241,Customer Provided wrong address,Return,11.21,False,Python,Python
+4000246,border area,Return,20.59,True,Python,Python
+4000249,Customer Provided wrong address,Delivery,50.46,True,Python,Python
+4000261,Customer Provided wrong address,Delivery,32.65,True,Python,Python
+4000279,Customer Provided wrong address,Delivery,33.18,True,Python,Python
+4000283,border area,Delivery,26.33,False,Python,Python
+4000289,Customer Requested Address Change,Delivery,19.81,True,Python,Python
+4000290,Customer Provided wrong address,Return,54.7,True,Python,Python
+4000300,Customer Requested Address Change,Delivery,11.12,False,Python,Python
+4000305,Customer Provided wrong address,Return,20.73,False,Python,Python
+4000315,Customer Requested Address Change,Return,18.35,True,Python,Python
+4000326,border area,Return,28.43,True,Python,Python
+4000333,Customer Requested Address Change,Return,34.48,True,Python,Python
+4000342,border area,Delivery,18.26,False,Python,Python
+4000343,Customer Provided wrong address,Delivery,13.5,False,Python,Python
+4000344,border area,Delivery,20.4,True,Python,Python
+4000350,Customer Provided wrong address,Delivery,18.04,False,Python,Python
+4000356,Customer Provided wrong address,Delivery,42.49,True,Python,Python
+4000382,Customer Provided wrong address,Delivery,22.07,False,Python,Python
+4000383,Customer Requested Address Change,Delivery,15.99,True,Python,Python
+4000384,border area,Delivery,52.07,True,Python,Python
+4000393,unknown,Delivery,16.0,False,Python,Python
+4000395,Customer Requested Address Change,Delivery,28.4,True,Python,Python
+4000396,Customer Requested Address Change,Return,13.32,False,Python,Python
+4000409,Customer Requested Address Change,Delivery,15.36,True,Python,Python
+4000411,Customer Provided wrong address,Lost,27.9,True,Python,Python
+4000415,Customer Requested Address Change,Delivery,12.24,False,Python,Python
+4000423,Customer Requested Address Change,Delivery,22.35,False,Python,Python
+4000436,unknown,Return,21.09,True,Python,Python
+4000437,Customer Provided wrong address,Delivery,20.32,False,Python,Python
+4000442,Customer Requested Address Change,Delivery,19.69,True,Python,Python
+4000447,Customer Requested Address Change,Delivery,21.21,False,Python,Python
+4000459,Customer Requested Address Change,Delivery,26.2,False,Python,Python
+4000471,border area,Delivery,13.9,False,Python,Python
+4000472,unknown,Delivery,13.5,False,Python,Python
+4000476,Customer Provided wrong address,Delivery,35.05,True,Python,Python
+4000480,border area,Delivery,31.99,True,Python,Python
+4000487,Customer Requested Address Change,Lost,15.59,True,Python,Python
+4000500,Customer Requested Address Change,Return,24.53,False,Python,Python
+4000501,Customer Provided wrong address,Delivery,48.24,True,Python,Python
+4000503,Customer Provided wrong address,Return,35.62,True,Python,Python
+4000511,border area,Delivery,16.24,True,Python,Python
+4000512,Customer Provided wrong address,Delivery,22.6,True,Python,Python
+4000517,Customer Provided wrong address,Delivery,52.3,True,Python,Python
+4000526,unknown,Return,15.4,False,Python,Python
+4000527,Customer Requested Address Change,Delivery,18.04,True,Python,Python
+4000539,Customer Provided wrong address,Lost,42.88,True,Python,Python
+4000550,Customer Provided wrong address,Delivery,20.22,False,Python,Python
+4000557,border area,Delivery,23.66,True,Python,Python
+4000561,Customer Provided wrong address,Delivery,26.97,True,Python,Python
+4000575,border area,Delivery,41.61,True,Python,Python
+4000577,border area,Delivery,16.0,False,Python,Python
+4000586,Customer Provided wrong address,Return,9.1,False,Python,Python
+4000589,Customer Requested Address Change,Return,27.4,False,Python,Python
+4000601,Customer Requested Address Change,Delivery,18.6,True,Python,Python
+4000602,Customer Provided wrong address,Lost,11.67,False,Python,Python
+4000611,Customer Requested Address Change,Delivery,21.6,True,Python,Python
+4000613,Customer Provided wrong address,Return,14.78,False,Python,Python
+4000615,Customer Requested Address Change,Return,52.43,True,Python,Python
+4000617,unknown,Return,25.54,True,Python,Python
+4000622,unknown,Delivery,20.46,False,Python,Python
+4000627,Customer Provided wrong address,Delivery,17.7,True,Python,Python
+4000650,Customer Provided wrong address,Delivery,41.62,True,Python,Python
+4000652,Customer Requested Address Change,Return,28.39,True,Python,Python
+4000656,Customer Provided wrong address,Delivery,40.77,True,Python,Python
+4000659,Customer Provided wrong address,Delivery,27.65,True,Python,Python
+4000667,Customer Provided wrong address,Delivery,10.32,False,Python,Python
+4000672,Customer Requested Address Change,Return,27.63,True,Python,Python
+4000674,Customer Requested Address Change,Delivery,11.55,False,Python,Python
+4000676,unknown,Delivery,15.59,True,Python,Python
+4000678,Customer Requested Address Change,Delivery,17.51,False,Python,Python
+4000681,Customer Provided wrong address,Delivery,20.0,True,Python,Python
+4000682,Customer Provided wrong address,Lost,41.12,True,Python,Python
+4000700,Customer Provided wrong address,Delivery,24.74,False,Python,Python
