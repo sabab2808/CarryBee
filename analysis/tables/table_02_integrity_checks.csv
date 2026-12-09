@@ -1,0 +1,11 @@
+check,passed
+unique_order_id,True
+unique_log_id,True
+unique_delivery_man_id,True
+unique_customer_id,True
+orders_customer_fk_resolve,True
+orders_delivery_man_fk_resolve,True
+logs_order_fk_resolve,True
+pickup_dates_valid,True
+final_dates_valid,True
+final_date_not_before_pickup,True

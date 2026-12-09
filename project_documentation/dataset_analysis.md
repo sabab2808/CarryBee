@@ -5,12 +5,12 @@
 
 ## Dataset profile
 
-| Dataset | Records | Columns | Duplicate rows | Missing cells |
-| --- | ---: | ---: | ---: | ---: |
-| Orders | 700 | 14 | 0 | 0 |
-| Order logs | 4,052 | 7 | 0 | 0 |
-| Delivery men | 48 | 4 | 0 | 0 |
-| Customers | 180 | 4 | 0 | 0 |
+| Dataset      | Records | Columns | Duplicate rows | Missing cells |
+| ------------ | ------: | ------: | -------------: | ------------: |
+| Orders       |     700 |      14 |              0 |             0 |
+| Order logs   |   4,052 |       7 |              0 |             0 |
+| Delivery men |      48 |       4 |              0 |             0 |
+| Customers    |     180 |       4 |              0 |             0 |
 
 ## Key findings
 

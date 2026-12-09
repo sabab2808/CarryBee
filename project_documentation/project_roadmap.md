@@ -19,5 +19,6 @@
 - Publish the dashboard and add its public URL to the submission PDF.
 
 ## Key dependencies
+
 - PostgreSQL was unavailable in this environment. SQLite was used for local validation, and PostgreSQL scripts are retained as the target schema and query set.
 - Power BI publishing was not completed. No PBIX or public URL is claimed.

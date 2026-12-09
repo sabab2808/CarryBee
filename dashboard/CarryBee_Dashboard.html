@@ -1,42 +1,236 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CarryBee | Operations Dashboard</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6fa;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#203247}
-.header{background:linear-gradient(115deg,#102f4b,#174d70);color:white;padding:22px clamp(20px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:4px solid #f2a93b}
-.brand{display:flex;align-items:center;gap:14px}.mark{width:42px;height:42px;border-radius:13px;background:#f2a93b;color:#102f4b;display:grid;place-items:center;font-size:23px;font-weight:800}.header h1{margin:0;font-size:clamp(19px,2.2vw,27px);letter-spacing:-.4px}.header p{margin:5px 0 0;color:#c5d4e0;font-size:13px}.period{text-align:right;color:#e2ebf2;font-size:13px;white-space:nowrap}.period strong{display:block;color:#fff;font-size:14px;margin-top:4px}
-.main{max-width:1440px;margin:auto;padding:28px clamp(16px,3vw,40px) 36px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:14px}.section-heading h2{margin:0;font-size:17px;color:#183b59}.section-heading span{font-size:12px;color:#748397}
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid #e4eaf0;border-radius:12px;padding:18px;box-shadow:0 4px 14px rgba(28,54,78,.05)}
-.kpi{position:relative;overflow:hidden}.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#2d6cdf}.kpi:nth-child(2):before{background:#27a67a}.kpi:nth-child(3):before{background:#e89c24}.kpi:nth-child(4):before{background:#b84a5a}.kpi:nth-child(5):before{background:#6a63b5}.kpi .label{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#77869a}.kpi .value{font-size:30px;line-height:1.2;font-weight:750;color:#173d5b;margin-top:9px}.kpi .hint{font-size:12px;color:#8794a4;margin-top:5px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}.chart{background:white;border:1px solid #e4eaf0;border-radius:12px;padding:18px 20px 20px;box-shadow:0 4px 14px rgba(28,54,78,.05);height:350px}.chart h3{margin:0 0 15px;font-size:15px;color:#233e59}.chart canvas{max-height:275px}
-.footer{padding:16px 0 0;margin-top:18px;border-top:1px solid #dfe6ed;color:#7a8898;font-size:11px;display:flex;justify-content:space-between;gap:12px}
-@media(max-width:900px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
-@media(max-width:560px){.header{align-items:flex-start;flex-direction:column}.period{text-align:left}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .value{font-size:25px}.chart{height:330px;padding:15px}.footer{flex-direction:column}}
-</style></head><body>
-<div class="header"><div class="brand"><div class="mark">C</div><div><h1>CarryBee Express</h1><p>Operations performance overview</p></div></div><div class="period">Reporting period<strong>02 Mar – 21 Apr 2026</strong></div></div>
-<div class="main">
-<div class="section-heading"><h2>Network snapshot</h2><span>Closed consignments · 700 records</span></div>
-<div class="kpis">
-<div class="card kpi"><div class="label">Total orders</div><div class="value">700</div><div class="hint">All recorded consignments</div></div>
-<div class="card kpi"><div class="label">Delivery success</div><div class="value">67.6%</div><div class="hint">473 delivered orders</div></div>
-<div class="card kpi"><div class="label">Return rate</div><div class="value">26.9%</div><div class="hint">188 returned orders</div></div>
-<div class="card kpi"><div class="label">SLA breaches</div><div class="value">282</div><div class="hint">24h same city · 48h cross city</div></div>
-<div class="card kpi"><div class="label">Delivery personnel</div><div class="value">48</div><div class="hint">Unique delivery men</div></div>
-</div>
-<div class="section-heading" style="margin-top:30px"><h2>Performance detail</h2><span>Order outcomes, city service and team results</span></div>
-<div class="grid">
-<div class="chart"><h3>Order Status Distribution</h3><canvas id="status"></canvas></div>
-<div class="chart"><h3>Orders and Delivery Success by City</h3><canvas id="city"></canvas></div>
-<div class="chart"><h3>Daily Return Ratio</h3><canvas id="daily"></canvas></div>
-<div class="chart"><h3>Top Delivery Men by Delivered Orders</h3><canvas id="men"></canvas></div>
-</div><div class="footer"><span>CarryBee Express · Data analyst assessment</span><span>Source: supplied order, customer, delivery and log datasets</span></div></div>
-<script>
-const statusLabels=["Delivery", "Return", "Lost"]; const statusValues=[473, 188, 39];
-new Chart(document.getElementById('status'),{type:'doughnut',data:{labels:statusLabels,datasets:[{data:statusValues,backgroundColor:['#27A67A','#E89C24','#B84A5A']}]},options:{maintainAspectRatio:false}});
-const cityLabels=["Barishal", "Bogura", "Chattogram", "Cumilla", "Dhaka", "Feni", "Gazipur", "Khulna", "Mymensingh", "Narayanganj", "Rajshahi", "Sylhet"]; const cityOrders=[33, 36, 60, 51, 114, 23, 44, 50, 60, 38, 57, 134]; const citySuccess=[66.7, 69.4, 56.7, 76.5, 71.1, 69.6, 61.4, 66.0, 66.7, 63.2, 70.2, 68.7];
-new Chart(document.getElementById('city'),{type:'bar',data:{labels:cityLabels,datasets:[{label:'Total Orders',data:cityOrders,backgroundColor:'#2D6CDF'},{label:'Success %',data:citySuccess,type:'line',borderColor:'#27A67A',yAxisID:'y1'}]},options:{maintainAspectRatio:false,scales:{y1:{position:'right',beginAtZero:true,max:100}}}});
-const dailyLabels=["02 Mar", "03 Mar", "04 Mar", "05 Mar", "06 Mar", "07 Mar", "08 Mar", "09 Mar", "10 Mar", "11 Mar", "12 Mar", "13 Mar", "14 Mar", "15 Mar", "16 Mar", "17 Mar", "18 Mar", "19 Mar", "20 Mar", "21 Mar", "22 Mar", "23 Mar", "24 Mar", "25 Mar", "26 Mar", "27 Mar", "28 Mar", "29 Mar", "30 Mar", "31 Mar", "01 Apr", "02 Apr", "03 Apr", "04 Apr", "05 Apr", "06 Apr", "07 Apr", "08 Apr", "09 Apr", "10 Apr", "11 Apr", "12 Apr", "13 Apr", "14 Apr", "15 Apr", "16 Apr", "17 Apr", "18 Apr", "19 Apr", "20 Apr", "21 Apr"]; const dailyValues=[0.0, 22.2, 43.8, 33.3, 44.4, 18.2, 30.8, 33.3, 37.5, 25.0, 33.3, 11.1, 54.5, 26.7, 31.2, 23.1, 25.0, 55.6, 28.6, 33.3, 33.3, 17.6, 28.6, 30.8, 53.8, 8.3, 20.0, 36.8, 23.1, 20.0, 0.0, 12.5, 55.6, 9.1, 40.0, 33.3, 30.0, 16.7, 14.3, 27.3, 23.1, 16.7, 35.3, 28.2, 21.4, 20.6, 31.4, 17.2, 0.0, 40.0, 100.0];
-new Chart(document.getElementById('daily'),{type:'line',data:{labels:dailyLabels,datasets:[{label:'Return %',data:dailyValues,borderColor:'#E89C24',backgroundColor:'#F6E6C6',fill:true,tension:.25}]},options:{maintainAspectRatio:false,scales:{y:{beginAtZero:true}}}});
-const topMenLabels=["lybd", "lyac", "lybe", "lyab", "lyaz", "lyae", "lyao", "lyaf", "lybg", "lybh"]; const topMenValues=[41, 27, 24, 22, 18, 17, 16, 16, 16, 16];
-new Chart(document.getElementById('men'),{type:'bar',data:{labels:topMenLabels,datasets:[{label:'Delivered Orders',data:topMenValues,backgroundColor:'#123B5D'}]},options:{indexAxis:'y',maintainAspectRatio:false}});
-</script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CarryBee | Operations Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="assets/css/dashboard.css" />
+  </head>
+  <body>
+    <div class="header">
+      <div class="brand">
+        <div class="mark">C</div>
+        <div>
+          <h1>CarryBee Express</h1>
+          <p>Operations intelligence · Network overview</p>
+        </div>
+      </div>
+      <div class="period">
+        Reporting period<strong id="reportingPeriod"
+          >02 Mar &ndash; 21 Apr 2026</strong
+        ><span class="live"><i></i> Interactive data snapshot</span>
+      </div>
+    </div>
+    <div class="main">
+      <div class="intro">
+        <div>
+          <div class="eyebrow">Performance at a glance</div>
+          <h2>Delivery network</h2>
+          <p>Service quality and delivery performance across the network.</p>
+        </div>
+        <div class="period-pill">Loading order snapshot…</div>
+      </div>
+      <div class="section-heading">
+        <h3>Network health</h3>
+        <span id="selectionSummary">Current filtered snapshot</span>
+      </div>
+      <section class="filters" aria-label="Dashboard filters">
+        <div class="filter">
+          <label for="deliveryCityFilter">Delivery city</label
+          ><select id="deliveryCityFilter">
+            <option value="">All delivery cities</option>
+          </select>
+        </div>
+        <div class="filter">
+          <label for="pickupCityFilter">Pickup city</label
+          ><select id="pickupCityFilter">
+            <option value="">All pickup cities</option>
+          </select>
+        </div>
+        <div class="filter">
+          <label for="dateFrom">Delivery date from</label
+          ><input id="dateFrom" type="date" />
+        </div>
+        <div class="filter">
+          <label for="dateTo">Delivery date to</label
+          ><input id="dateTo" type="date" />
+        </div>
+        <button class="reset" id="resetFilters" type="button">
+          Reset filters
+        </button>
+      </section>
+      <div class="source-tools">
+        <input
+          id="datasetFiles"
+          type="file"
+          accept=".csv,text/csv"
+          multiple
+          aria-label="Load updated orders and delivery team CSV files"
+        /><label class="reset" for="datasetFiles">Load updated CSV data</label
+        ><span class="source-message" id="sourceMessage" role="status"
+          >Using embedded data · upload orders.csv and
+          delivery_man_performance.csv to refresh</span
+        >
+      </div>
+      <div class="kpis">
+        <div
+          class="card kpi"
+          tabindex="0"
+          data-tip="Count of orders matching the selected city and delivery-date filters."
+          title="Total filtered consignments"
+        >
+          <div class="label">Total orders</div>
+          <div class="value" id="totalOrdersValue">0</div>
+          <div class="hint" id="totalOrdersHint">Filtered consignments</div>
+        </div>
+        <div
+          class="card kpi"
+          tabindex="0"
+          data-tip="Delivered orders divided by all orders in the current selection, multiplied by 100."
+          title="Delivery success = delivered orders / all filtered orders"
+        >
+          <div class="label">Delivery success</div>
+          <div class="value" id="successValue">0%</div>
+          <div class="hint" id="successHint">Delivered orders / total</div>
+        </div>
+        <div
+          class="card kpi"
+          tabindex="0"
+          data-tip="Returned orders divided by all orders in the current selection, multiplied by 100."
+          title="Return rate = returned orders / all filtered orders"
+        >
+          <div class="label">Return rate</div>
+          <div class="value" id="returnValue">0%</div>
+          <div class="hint" id="returnHint">Returned orders / total</div>
+        </div>
+        <div
+          class="card kpi"
+          tabindex="0"
+          data-tip="Count of selected orders taking over 24 hours for same-city routes or over 48 hours for outside-city routes."
+          title="SLA breaches use the 24-hour and 48-hour rules"
+        >
+          <div class="label">SLA breaches</div>
+          <div class="value" id="slaValue">0</div>
+          <div class="hint">24h same city · 48h cross city</div>
+        </div>
+        <div
+          class="card kpi"
+          tabindex="0"
+          data-tip="Number of distinct delivery men with at least one order in the current selection."
+          title="Distinct delivery men in selected orders"
+        >
+          <div class="label">Delivery personnel</div>
+          <div class="value" id="personnelValue">0</div>
+          <div class="hint">Unique delivery men in selection</div>
+        </div>
+      </div>
+      <div class="section-heading">
+        <h3>Performance detail</h3>
+        <span>Click a bar, point, or slice to inspect matching orders</span>
+      </div>
+      <div class="grid">
+        <div class="chart">
+          <div class="chart-title">
+            <h4>Order status mix</h4>
+            <span>Final outcomes</span>
+          </div>
+          <canvas id="status"></canvas>
+        </div>
+        <div class="chart">
+          <div class="chart-title">
+            <h4>City performance</h4>
+            <span>Orders and delivery success</span>
+          </div>
+          <canvas id="city"></canvas>
+        </div>
+        <div class="chart">
+          <div class="chart-title">
+            <h4>Daily return ratio</h4>
+            <span>By delivery date</span>
+          </div>
+          <canvas id="daily"></canvas>
+        </div>
+        <div class="chart">
+          <div class="chart-title">
+            <h4>Delivery team leaders</h4>
+            <span>Delivered orders</span>
+          </div>
+          <canvas id="men"></canvas>
+        </div>
+      </div>
+      <section class="detail-panel" id="chartDetails" aria-live="polite" hidden>
+        <div class="detail-head">
+          <div>
+            <div class="detail-kicker">Chart drill-down</div>
+            <h3 id="detailTitle">Selected segment</h3>
+            <p id="detailDescription">
+              Matching orders from the current filters.
+            </p>
+          </div>
+          <button
+            class="detail-close"
+            id="closeDetails"
+            type="button"
+            aria-label="Close chart details"
+            title="Close details"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="detail-metrics" id="detailMetrics"></div>
+        <div class="benchmark-panel">
+          <div class="benchmark-heading">
+            <strong id="benchmarkTitle">Segment vs network</strong
+            ><span id="benchmarkNote"
+              >Network baseline uses all orders matching the current
+              filters.</span
+            >
+          </div>
+          <div class="benchmark-table">
+            <table>
+              <thead id="benchmarkHead"></thead>
+              <tbody id="benchmarkRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="detail-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Status</th>
+                <th>Pickup city</th>
+                <th>Delivery city</th>
+                <th>Delivery man</th>
+                <th>Delivery date</th>
+                <th>SLA</th>
+              </tr>
+            </thead>
+            <tbody id="detailRows"></tbody>
+          </table>
+        </div>
+        <div class="detail-foot">
+          <span id="detailPageSummary">Showing matching orders</span>
+          <div>
+            <button id="detailPrevious" type="button">Previous</button>
+            <button id="detailNext" type="button">Next</button>
+          </div>
+        </div>
+      </section>
+      <p class="empty" id="emptyState">
+        No orders match these filters. Try a wider date range or clear a city
+        selection.
+      </p>
+      <div class="footer">
+        <span>CarryBee Express · Data analyst assessment</span
+        ><span>The Enchanters</span
+        ><span
+          >Source: supplied order, customer, delivery and log datasets</span
+        >
+      </div>
+    </div>
+    <script src="data/dashboard_data.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+  </body>
+</html>

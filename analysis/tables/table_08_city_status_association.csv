@@ -1,0 +1,2 @@
+test,orders,cities,outcomes,chi_square,permutation_replicates,monte_carlo_p,cramers_v
+City × final status permutation chi-square,700,12,3,15.698443582161492,4999,0.8368,0.10589227538993677

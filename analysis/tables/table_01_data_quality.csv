@@ -1,0 +1,5 @@
+dataset,rows,columns,exact_duplicate_rows,missing_cells,missing_percent
+orders,700,8,0,0,0.0
+order_logs,4052,7,0,0,0.0
+delivery_men,48,4,0,0,0.0
+customers,180,3,0,0,0.0

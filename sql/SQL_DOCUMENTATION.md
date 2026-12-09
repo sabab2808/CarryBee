@@ -1,6 +1,7 @@
 # SQL Assessment Documentation
 
 ## Scope and assumptions
+
 - All 700 orders are closed historical consignments, so `order_status` is treated as the final outcome.
 - Delivery success rate = delivered orders / all orders.
 - Return ratio = return orders / all orders for the relevant period or group.
@@ -14,19 +15,25 @@
 - Aging hours = final `order_delivery_date - City Change log_creation_time`.
 
 ## Q1
+
 Calculates one overall delivery success percentage, the arithmetic mean of daily return ratios, and the strict SLA breach count.
 
 ## Q2
+
 Filters orders to the last seven calendar dates, groups by customer, and returns customers with more than one order.
 
 ## Q3
+
 Parses the third address component and compares it case-insensitively with `delivery_city`, returning distinct mismatched customer IDs.
 
 ## Q4
+
 Counts final `Delivery` statuses by delivery city and delivery man, ranks with `ROW_NUMBER`, and retains ranks 1 through 3.
 
 ## Q5
+
 Joins delivery men to orders, calculates tenure relative to the dataset maximum delivery date, and applies both tenure and return-ratio thresholds.
 
 ## Q6
+
 Uses the earliest City Change log per order, extracts the reason after `Reason:`, returns final status and aging/SLA fields, and separately counts returned City Change orders.

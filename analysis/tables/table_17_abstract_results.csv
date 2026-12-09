@@ -1,0 +1,7 @@
+result,estimate
+N orders,700
+Delivery success,67.6%
+Return rate,26.9%
+SLA breach rate,40.3%
+City Change orders / returned,111 / 26
+Temporal holdout accuracy / ROC AUC,0.706 / 0.515
